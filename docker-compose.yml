@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine  # Imagen ligera de Nginx
+    ports:
+      - "8080:80"  # Mapea el puerto 80 del contenedor al 8080 de tu máquina
+    volumes:
+      - ./src:/usr/share/nginx/html  # Monta el directorio src en el contenedor
+    restart: unless-stopped  # Reinicia automáticamente si falla
